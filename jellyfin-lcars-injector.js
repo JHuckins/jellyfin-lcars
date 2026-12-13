@@ -929,6 +929,14 @@ html.jf-lcars-lib-home-hot.jf-lcars-library .jf-lcars-top-runner .jf-lcars-seg-a
   background: transparent !important;
   border: none !important;
 }
+html.jf-lcars-narrow #jf-lcars-lib-unified-hit,
+html.jf-lcars-narrow #jf-lcars-dash-unified-hit,
+html.jf-lcars-video #jf-lcars-lib-unified-hit,
+html.jf-lcars-video #jf-lcars-dash-unified-hit {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
 body > a#jf-lcars-lib-arm-hit { display: none !important; }
 #jf-lcars-library-nav .jf-lcars-lib-arm-hit,
 #jf-lcars-library-nav .jf-lcars-lib-curve-hit {
@@ -7707,10 +7715,59 @@ html.jf-lcars-active.dashboardDocument {
 .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu,
 .MuiMenu-paper.jf-lcars-user-menu,
 .jf-lcars-user-menu.MuiPaper-root {
-  top: var(--lcars-user-menu-top, 78px) !important;
+  top: var(--lcars-user-menu-top, 86px) !important;
   position: fixed !important;
-  max-height: calc(100vh - var(--lcars-user-menu-top, 78px) - 12px) !important;
+  max-height: calc(100vh - var(--lcars-user-menu-top, 86px) - 12px) !important;
   overflow-y: auto !important;
+}
+@media (min-width: 900.02px) {
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu,
+  .MuiMenu-paper.jf-lcars-user-menu,
+  .jf-lcars-user-menu.MuiPaper-root {
+    top: var(--lcars-user-menu-top, 66px) !important;
+    max-height: calc(100vh - var(--lcars-user-menu-top, 66px) - 12px) !important;
+  }
+}
+@media (max-width: 549.98px) {
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu,
+  .MuiMenu-paper.jf-lcars-user-menu,
+  .jf-lcars-user-menu.MuiPaper-root {
+    margin-left: 30px !important;
+  }
+}
+@media (max-width: 469.98px) {
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu,
+  .MuiMenu-paper.jf-lcars-user-menu,
+  .jf-lcars-user-menu.MuiPaper-root {
+    margin-left: 50px !important;
+  }
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu .MuiMenuItem-root,
+  .MuiMenu-paper.jf-lcars-user-menu .MuiMenuItem-root,
+  .jf-lcars-user-menu .MuiMenuItem-root {
+    font-size: calc(1rem - 5px) !important;
+    min-height: 36px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu .MuiTypography-root,
+  .MuiMenu-paper.jf-lcars-user-menu .MuiTypography-root,
+  .jf-lcars-user-menu .MuiTypography-root,
+  .jf-lcars-user-menu .MuiListItemText-primary {
+    font-size: calc(1rem - 5px) !important;
+  }
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu .MuiSvgIcon-root,
+  .MuiMenu-paper.jf-lcars-user-menu .MuiSvgIcon-root,
+  .jf-lcars-user-menu .MuiSvgIcon-root,
+  .jf-lcars-user-menu .MuiListItemIcon-root .MuiSvgIcon-root {
+    font-size: calc(1.5rem - 5px) !important;
+    width: calc(1.5rem - 5px) !important;
+    height: calc(1.5rem - 5px) !important;
+  }
+  .MuiPopover-paper.MuiMenu-paper.jf-lcars-user-menu .MuiListItemIcon-root,
+  .MuiMenu-paper.jf-lcars-user-menu .MuiListItemIcon-root,
+  .jf-lcars-user-menu .MuiListItemIcon-root {
+    min-width: 28px !important;
+  }
 }
 .MuiMenu-list,
 .MuiMenu-paper .MuiList-root {
@@ -9112,6 +9169,89 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
 .jf-lcars-spin-btn:active {
   background: var(--starlight) !important;
 }
+
+/* Touch-safe: hide only large transparent overlays on narrow/video; never restyle dash chrome */
+html.jf-lcars-narrow #jf-lcars-lib-unified-hit,
+html.jf-lcars-narrow #jf-lcars-dash-unified-hit,
+html.jf-lcars-narrow #jf-lcars-lib-arm-hit,
+html.jf-lcars-video #jf-lcars-lib-unified-hit,
+html.jf-lcars-video #jf-lcars-dash-unified-hit,
+html.jf-lcars-video #jf-lcars-lib-arm-hit {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Rails that are purely decorative */
+#jf-lcars-frame,
+#jf-lcars-top-runner,
+.jf-lcars-frame,
+.jf-lcars-top-runner,
+#jf-lcars-mobile-top-bar,
+#jf-lcars-mobile-elbow {
+  pointer-events: none !important;
+}
+
+/* Play / overlay targets must stay tappable */
+.jf-lcars-active .card .cardOverlayContainer,
+.jf-lcars-active .cardOverlayContainer,
+.jf-lcars-active .card .cardOverlayButton,
+.jf-lcars-active .cardOverlayButton.itemAction,
+.jf-lcars-active .cardOverlayButton[data-action="play"],
+.jf-lcars-active .cardOverlayButton[data-action="resume"],
+.jf-lcars-active .cardOverlayButton[data-action="link"],
+.jf-lcars-active .cardOverlayFab-primary,
+.jf-lcars-active button.cardOverlayFab-primary,
+.jf-lcars-active .mainDetailButtons,
+.jf-lcars-active .mainDetailButtons .detailButton,
+.jf-lcars-active .mainDetailButtons button,
+.jf-lcars-active .btnPlay,
+.jf-lcars-active .btnPlayState,
+.jf-lcars-active a.itemAction,
+.jf-lcars-active button.itemAction,
+.jf-lcars-active .card .cardContent.itemAction,
+.jf-lcars-active .card a.cardImageContainer {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.jf-lcars-active .card .cardOverlayContainer {
+  z-index: 30 !important;
+}
+.jf-lcars-active .card .cardOverlayButton.itemAction,
+.jf-lcars-active .cardOverlayFab-primary,
+.jf-lcars-active button.cardOverlayFab-primary {
+  z-index: 31 !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  position: relative !important;
+}
+.jf-lcars-active .card .cardOverlayContainer > a.cardImageContainer,
+.jf-lcars-active .cardOverlayContainer > a[data-action="link"] {
+  pointer-events: auto !important;
+  z-index: 28 !important;
+}
+
+
+html {
+  --lcars-dash-fill: var(--primary-gray, #6d748c);
+}
+html.jf-lcars-dash-hot,
+html.jf-lcars-lib-home-hot {
+  --lcars-dash-fill: var(--ghost-gray, #d2d5df);
+}
+#jf-lcars-dash-panel {
+  background: var(--lcars-dash-fill, var(--primary-gray, #6d748c)) !important;
+  background-color: var(--lcars-dash-fill, var(--primary-gray, #6d748c)) !important;
+}
+#jf-lcars-lib-elbow-chrome .jf-lcars-lib-elbow-arm,
+#jf-lcars-lib-elbow-chrome .jf-lcars-lib-elbow-curve,
+#jf-lcars-lib-elbow-chrome .jf-lcars-lib-elbow-vfill,
+#jf-lcars-lib-elbow-chrome .jf-lcars-lib-elbow-gap,
+#jf-lcars-lib-elbow-chrome .jf-lcars-lib-elbow-tlcap {
+  background: var(--lcars-dash-fill, var(--primary-gray, #6d748c)) !important;
+  background-color: var(--lcars-dash-fill, var(--primary-gray, #6d748c)) !important;
+}
 `;
   function injectCss() {
     var el = document.getElementById(STYLE_ID);
@@ -9371,7 +9511,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
         "px!important;width:" + drawerW + "px!important;height:10.8rem!important;min-height:10.8rem!important;" +
         "max-height:10.8rem!important;z-index:12055!important;" +
         "box-sizing:border-box!important;margin:0!important;padding:0.75rem 0.65rem!important;" +
-        "background:" + fill + "!important;background-color:" + fill + "!important;color:#000!important;" +
+        "color:#000!important;" +
         "font-family:Antonio,Segoe UI,system-ui,sans-serif!important;font-weight:700!important;" +
         "font-size:0.8rem!important;line-height:1.1!important;" +
         "text-transform:uppercase!important;letter-spacing:0.06em!important;" +
@@ -9495,12 +9635,10 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
 
   function ensureHomeSquare() {
     try {
-      
       var h = "";
       try { h = (location.hash || "").toLowerCase(); } catch (eH) {}
       var onDash = h.indexOf("/dashboard") !== -1;
       if (!onDash) {
-        
         try {
           if (document.body && document.body.classList.contains("dashboardDocument") &&
               !(typeof isLibraryView === "function" && isLibraryView())) {
@@ -9508,27 +9646,11 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           }
         } catch (eF) {}
       }
-      var old = document.getElementById("jf-lcars-home-square");
+      var sq = document.getElementById("jf-lcars-home-square");
       if (!onDash) {
-        if (old) {
-          old.removeAttribute("data-jf-show");
-          old.style.setProperty("display", "none", "important");
-          old.style.setProperty("visibility", "hidden", "important");
-          old.style.setProperty("pointer-events", "none", "important");
-        }
+        if (sq) sq.removeAttribute("data-jf-show");
         return;
       }
-      var size = 54;
-      try {
-        if (window.matchMedia && window.matchMedia("(max-width: 899px)").matches) {
-          size = 45;
-        } else {
-          var st = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--lcars-nav-sticky-top"), 10);
-          if (st > 30 && st < 120) size = st;
-        }
-      } catch (eS) {}
-      var icon = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27%23000000%27%3E%3Cpath d=%27M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z%27/%3E%3C/svg%3E")';
-      var sq = document.getElementById("jf-lcars-home-square");
       if (!sq && document.body) {
         sq = document.createElement("a");
         sq.id = "jf-lcars-home-square";
@@ -9537,47 +9659,8 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
         document.body.appendChild(sq);
       }
       if (!sq) return;
+      sq.href = "#/";
       sq.setAttribute("data-jf-show", "1");
-      var idle = "var(--orange-red)";
-      var hot = "var(--ghost-gray)";
-      var iconSize = size <= 48 ? "24px" : "28px";
-      sq.style.setProperty("display", "flex", "important");
-      sq.style.setProperty("visibility", "visible", "important");
-      sq.style.setProperty("position", "fixed", "important");
-      sq.style.setProperty("top", "0", "important");
-      sq.style.setProperty("left", "0", "important");
-      sq.style.setProperty("width", size + "px", "important");
-      sq.style.setProperty("height", size + "px", "important");
-      sq.style.setProperty("z-index", "12095", "important");
-      sq.style.setProperty("cursor", "pointer", "important");
-      sq.style.setProperty("pointer-events", "auto", "important");
-      sq.style.setProperty("box-sizing", "border-box", "important");
-      sq.style.setProperty("border-bottom", size <= 48 ? "none" : "3px solid #000", "important");
-      sq.style.setProperty("align-items", "center", "important");
-      sq.style.setProperty("justify-content", "center", "important");
-      sq.style.setProperty("background-color", sq.classList.contains("jf-lcars-home-hot") ? hot : idle, "important");
-      sq.style.setProperty("background-image", icon, "important");
-      sq.style.setProperty("background-repeat", "no-repeat", "important");
-      sq.style.setProperty("background-position", "center", "important");
-      sq.style.setProperty("background-size", iconSize + " " + iconSize, "important");
-      if (!sq.__lcarsHomeBound) {
-        sq.__lcarsHomeBound = true;
-        sq.addEventListener("pointerenter", function () {
-          sq.classList.add("jf-lcars-home-hot");
-          sq.style.setProperty("background-color", "var(--ghost-gray)", "important");
-          sq.style.setProperty("background-image", icon, "important");
-          sq.style.setProperty("background-repeat", "no-repeat", "important");
-          sq.style.setProperty("background-position", "center", "important");
-        });
-        sq.addEventListener("pointerleave", function () {
-          sq.classList.remove("jf-lcars-home-hot");
-          sq.style.setProperty("background-color", "var(--orange-red)", "important");
-          sq.style.setProperty("background-image", icon, "important");
-          sq.style.setProperty("background-repeat", "no-repeat", "important");
-          sq.style.setProperty("background-position", "center", "important");
-        });
-      }
-      
       var oldHit = document.getElementById("jf-lcars-home-square-hit");
       if (oldHit) oldHit.remove();
     } catch (e) {}
@@ -9669,6 +9752,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       var hot = document.documentElement.classList.contains("jf-lcars-dash-hot");
       var fill = hot ? lcarsGhostGray() : lcarsPrimaryGray();
       document.documentElement.style.setProperty("--lcars-dash-fill", fill);
+
 
       var dashBtn = queryDashLink();
       if (!dashBtn) {
@@ -9907,7 +9991,6 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       document.body.appendChild(runner);
     }
     measureHeader();
-      styleAlphaPicker();
       styleResetFiltersBtn();
   }
   function syncVideoMode() {
@@ -10003,13 +10086,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
 
   function paintLibHomeChrome(hot) {
     try {
-      var fill = hot ? lcarsGhostGray() : lcarsPrimaryGray();
-      document.documentElement.style.setProperty("--lcars-dash-fill", fill);
       var home = queryLibHomeLink();
-      if (home) {
-        home.style.setProperty("background", fill, "important");
-        home.style.setProperty("background-color", fill, "important");
-      }
       var lib = document.documentElement.classList.contains("jf-lcars-library") &&
         !document.documentElement.classList.contains("jf-lcars-video");
       var chrome = document.getElementById("jf-lcars-lib-elbow-chrome");
@@ -10079,7 +10156,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           armEl.style.cssText =
             "position:absolute!important;left:" + armLeft + "px!important;top:0!important;" +
             "width:" + armW + "px!important;height:" + barHMob + "px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;" +
+            "" +
             "border:none!important;border-radius:0!important;" +
             "z-index:3!important;display:block!important;opacity:1!important;visibility:visible!important;" +
             "pointer-events:none!important;";
@@ -10093,7 +10170,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           gapStrip.style.cssText =
             "position:absolute!important;left:" + armLeft + "px!important;top:0!important;" +
             "width:" + armW + "px!important;height:" + barHMob + "px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;" +
+            "" +
             "border:none!important;z-index:5!important;display:block!important;opacity:1!important;" +
             "pointer-events:none!important;";
           var tlCap = chrome.querySelector(".jf-lcars-lib-elbow-tlcap");
@@ -10108,7 +10185,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           vfill.style.cssText =
             "position:absolute!important;left:" + armLeft + "px!important;top:0!important;" +
             "width:56px!important;height:" + vH + "px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;" +
+            "" +
             "border:none!important;z-index:1!important;display:block!important;opacity:1!important;" +
             "pointer-events:none!important;";
         } else {
@@ -10117,7 +10194,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           armEl.style.cssText =
             "position:absolute!important;left:0!important;top:5px!important;" +
             "width:" + bridgeW + "px!important;height:" + barHDesk + "px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;" +
+            "" +
             "border:none!important;border-radius:0!important;" +
             "z-index:3!important;display:block!important;opacity:1!important;visibility:visible!important;" +
             "pointer-events:none!important;";
@@ -10134,7 +10211,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           
           curveEl.style.cssText =
             "position:absolute!important;left:0!important;top:0!important;width:72px!important;height:73px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;border:none!important;" +
+            "border:none!important;" +
             "z-index:2!important;display:block!important;opacity:1!important;pointer-events:none!important;" +
             "-webkit-mask-image:radial-gradient(circle at 100% 100%,transparent 0,transparent 36px,#000 37px)!important;" +
             "mask-image:radial-gradient(circle at 100% 100%,transparent 0,transparent 36px,#000 37px)!important;" +
@@ -10143,7 +10220,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
         } else {
           curveEl.style.cssText =
             "position:absolute!important;left:6px!important;top:0!important;width:72px!important;height:72px!important;" +
-            "background:" + fill + "!important;background-color:" + fill + "!important;border:none!important;" +
+            "border:none!important;" +
             "z-index:2!important;display:block!important;opacity:1!important;pointer-events:none!important;" +
             "-webkit-mask-image:radial-gradient(circle at 100% 100%,transparent 0,transparent 36px,#000 37px)!important;" +
             "mask-image:radial-gradient(circle at 100% 100%,transparent 0,transparent 36px,#000 37px)!important;" +
@@ -10189,40 +10266,50 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       }
       
       var hit = document.getElementById("jf-lcars-lib-unified-hit");
-      if (!hit && document.body) {
-        hit = document.createElement("a");
-        hit.id = "jf-lcars-lib-unified-hit";
-        hit.setAttribute("aria-label", "Home");
-        hit.addEventListener("pointerenter", function () { setLibHomeHot(true); });
-        hit.addEventListener("pointerleave", function () { setLibHomeHot(false); });
-        hit.addEventListener("click", function (e) {
-          e.preventDefault();
-          var h = queryLibHomeLink();
-          location.hash = (h && h.getAttribute("href")) || "#/";
-        });
-        document.body.appendChild(hit);
-      }
-      if (hit) {
-        hit.href = href;
-        var homeTop = topY;
-        var homeBottom = topY + 120;
-        if (home) {
-          var br = home.getBoundingClientRect();
-          if (br.top > 0) homeTop = Math.min(topY, Math.round(br.top));
-          if (br.bottom > 0) homeBottom = Math.round(br.bottom);
+      var allowHit = !narrow && !document.documentElement.classList.contains("jf-lcars-video");
+      if (!allowHit) {
+        if (hit) {
+          hit.style.cssText =
+            "display:none!important;pointer-events:none!important;width:0!important;height:0!important;z-index:-1!important;";
         }
-        var hitTop = Math.max(0, homeTop - 2);
-        var hitH = Math.max(homeBottom - hitTop + 4, 90);
-        var hitW = narrow ? Math.max(120, left + 100) : (drawerW + 48);
-        hit.style.cssText =
-          "position:fixed!important;left:0!important;top:" + hitTop +
-          "px!important;width:" + hitW + "px!important;height:" + Math.round(hitH) +
-          "px!important;z-index:12070!important;display:block!important;" +
-          "background:transparent!important;cursor:pointer!important;pointer-events:auto!important;" +
-          "margin:0!important;padding:0!important;border:none!important;";
-        if (home) {
-          home.style.setProperty("position", "relative", "important");
-          home.style.setProperty("z-index", "12080", "important");
+      } else {
+        if (!hit && document.body) {
+          hit = document.createElement("a");
+          hit.id = "jf-lcars-lib-unified-hit";
+          hit.setAttribute("aria-label", "Home");
+          hit.addEventListener("pointerenter", function () { setLibHomeHot(true); });
+          hit.addEventListener("pointerleave", function () { setLibHomeHot(false); });
+          hit.addEventListener("click", function (e) {
+            if (window.matchMedia && window.matchMedia("(max-width: 899px)").matches) return;
+            if (document.documentElement.classList.contains("jf-lcars-video")) return;
+            e.preventDefault();
+            var h = queryLibHomeLink();
+            location.hash = (h && h.getAttribute("href")) || "#/";
+          });
+          document.body.appendChild(hit);
+        }
+        if (hit) {
+          hit.href = href;
+          var homeTop = topY;
+          var homeBottom = topY + 120;
+          if (home) {
+            var br = home.getBoundingClientRect();
+            if (br.top > 0) homeTop = Math.min(topY, Math.round(br.top));
+            if (br.bottom > 0) homeBottom = Math.round(br.bottom);
+          }
+          var hitTop = Math.max(0, homeTop - 2);
+          var hitH = Math.max(homeBottom - hitTop + 4, 90);
+          var hitW = drawerW + 48;
+          hit.style.cssText =
+            "position:fixed!important;left:0!important;top:" + hitTop +
+            "px!important;width:" + hitW + "px!important;height:" + Math.round(hitH) +
+            "px!important;z-index:12070!important;display:block!important;" +
+            "background:transparent!important;cursor:pointer!important;pointer-events:auto!important;" +
+            "margin:0!important;padding:0!important;border:none!important;";
+          if (home) {
+            home.style.setProperty("position", "relative", "important");
+            home.style.setProperty("z-index", "12080", "important");
+          }
         }
       }
     } catch (e) {}
@@ -10342,6 +10429,15 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       document.querySelectorAll(".jf-lcars-dash-arm-hit, .jf-lcars-dash-curve-hit").forEach(function (el) {
         if (narrow) el.style.setProperty("display", "none", "important");
         else el.style.removeProperty("display");
+      });
+      document.querySelectorAll("#jf-lcars-lib-unified-hit, #jf-lcars-dash-unified-hit").forEach(function (el) {
+        if (narrow) {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("pointer-events", "none", "important");
+        } else {
+          el.style.removeProperty("display");
+          el.style.removeProperty("pointer-events");
+        }
       });
 
       var elbow = document.getElementById("jf-lcars-elbow");
@@ -11041,79 +11137,14 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
     } catch (e) {}
   }
 
-  function styleAlphaPicker() {
-    try {
-      var pickers = document.querySelectorAll(
-        ".alphaPicker, .alphaPicker-fixed, .alphaPicker-fixed-right, .alphaPicker-vertical, .alphaPickerRow-vertical"
-      );
-      if (!pickers.length) return;
-      var under600 = window.innerWidth < 600;
-      var top =
-        "calc(48px + var(--lcars-bar-h, 25px) + 28px + 6rem)";
-      if (under600) {
-        
-        top = "calc(48px + var(--lcars-bar-h, 25px) + 28px + 6.5rem + 2.4rem)";
-      }
-      var letterSize = under600 ? "1.1rem" : "1.15rem";
-      for (var i = 0; i < pickers.length; i++) {
-        var p = pickers[i];
-        p.style.setProperty("font-family", '"Antonio", "Segoe UI", system-ui, sans-serif', "important");
-        p.style.setProperty("position", "fixed", "important");
-        p.style.setProperty("top", top, "important");
-        p.style.setProperty("bottom", "0.75rem", "important");
-        p.style.setProperty("right", "0.2rem", "important");
-        p.style.setProperty("left", "auto", "important");
-        p.style.setProperty("z-index", "1200", "important");
-        p.style.setProperty("display", "flex", "important");
-        p.style.setProperty("flex-direction", "column", "important");
-        p.style.setProperty("align-items", "center", "important");
-        p.style.setProperty("background", "transparent", "important");
-        p.style.setProperty("border", "none", "important");
-        p.style.setProperty("padding", "0.15rem 0.1rem", "important");
-        p.style.setProperty("margin", "0", "important");
-        p.style.setProperty("max-width", "none", "important");
-        p.style.setProperty("box-sizing", "border-box", "important");
-        
-        var clearPad = "calc(1.6rem + 5px + 0.25rem)";
-        var content = document.querySelectorAll(
-          ".itemsContainer, .padded-right, .MuiContainer-root, main"
-        );
-        for (var ci = 0; ci < content.length; ci++) {
-          content[ci].style.setProperty("padding-right", clearPad, "important");
-          content[ci].style.setProperty("box-sizing", "border-box", "important");
-        }
-        var btns = p.querySelectorAll(
-          "button, a, .alphaPickerButton, .alphaPickerButton-vertical, .MuiToggleButton-root"
-        );
-        for (var b = 0; b < btns.length; b++) {
-          var btn = btns[b];
-          btn.style.setProperty("font-family", '"Antonio", "Segoe UI", system-ui, sans-serif', "important");
-          btn.style.setProperty("font-weight", "700", "important");
-          btn.style.setProperty("font-size", letterSize, "important");
-          btn.style.setProperty("line-height", "1.15", "important");
-          btn.style.setProperty("letter-spacing", "0.04em", "important");
-          btn.style.setProperty("text-transform", "uppercase", "important");
-          btn.style.setProperty("color", lcarsStarlight(), "important");
-          btn.style.setProperty("background", "transparent", "important");
-          btn.style.setProperty("border", "none", "important");
-          btn.style.setProperty("padding", "0.06rem 0.1rem", "important");
-          btn.style.setProperty("min-height", "0", "important");
-          btn.style.setProperty("opacity", "0.9", "important");
-        }
-      }
-    } catch (e) {}
-  }
-
   function styleResetFiltersBtn() {
     try {
-      var under600 = window.innerWidth < 600;
       var candidates = document.querySelectorAll(
         ".MuiToolbar-root .MuiChip-root + .MuiButton-root, " +
         ".MuiToolbar-root .MuiBox-root:has(> .MuiChip-root) > .MuiButton-root, " +
         ".MuiToolbar-root .MuiButton-root:has([data-testid='FilterAltOffIcon']), " +
         ".MuiToolbar-root .MuiButton-root:has(.MuiButton-startIcon svg[data-testid='FilterAltOffIcon'])"
       );
-      
       if (!candidates.length) {
         var allBtns = document.querySelectorAll(".MuiToolbar-root .MuiButton-root");
         var found = [];
@@ -11126,120 +11157,9 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
         candidates = found;
       }
       for (var c = 0; c < candidates.length; c++) {
-        var el = candidates[c];
-        el.classList.add("jf-lcars-reset-filters");
-        if (!under600) {
-          
-          el.style.removeProperty("position");
-          el.style.removeProperty("top");
-          el.style.removeProperty("right");
-          el.style.removeProperty("left");
-          el.style.removeProperty("width");
-          el.style.removeProperty("height");
-          el.style.removeProperty("min-width");
-          el.style.removeProperty("max-width");
-          el.style.removeProperty("min-height");
-          el.style.removeProperty("max-height");
-          el.style.removeProperty("font-size");
-          el.style.removeProperty("text-indent");
-          el.style.removeProperty("border");
-          el.style.removeProperty("background");
-          el.style.removeProperty("background-color");
-          continue;
-        }
-        el.style.setProperty("position", "fixed", "important");
-        el.style.setProperty("top", "calc(48px + var(--lcars-bar-h, 25px) + 28px + 5.6rem)", "important");
-        el.style.setProperty("right", "0.15rem", "important");
-        el.style.setProperty("left", "auto", "important");
-        el.style.setProperty("z-index", "1210", "important");
-        el.style.setProperty("box-sizing", "border-box", "important");
-        el.style.setProperty("width", "1.85rem", "important");
-        el.style.setProperty("height", "1.85rem", "important");
-        el.style.setProperty("min-width", "1.85rem", "important");
-        el.style.setProperty("max-width", "1.85rem", "important");
-        el.style.setProperty("min-height", "1.85rem", "important");
-        el.style.setProperty("max-height", "1.85rem", "important");
-        el.style.setProperty("padding", "0", "important");
-        el.style.setProperty("margin", "0", "important");
-        el.style.setProperty("border", "2px solid " + lcarsOrangeRed(), "important");
-        el.style.setProperty("border-radius", "0", "important");
-        el.style.setProperty("background", "#000", "important");
-        el.style.setProperty("background-color", "#000", "important");
-        el.style.setProperty("color", lcarsOrangeRed(), "important");
-        el.style.setProperty("font-size", "0", "important");
-        el.style.setProperty("line-height", "0", "important");
-        el.style.setProperty("text-indent", "-9999px", "important");
-        el.style.setProperty("overflow", "hidden", "important");
-        el.style.setProperty("display", "inline-flex", "important");
-        el.style.setProperty("align-items", "center", "important");
-        el.style.setProperty("justify-content", "center", "important");
-        el.style.setProperty("box-shadow", "none", "important");
-        var iconWrap = el.querySelector(".MuiButton-startIcon");
-        if (iconWrap) {
-          iconWrap.style.setProperty("margin", "0", "important");
-          iconWrap.style.setProperty("padding", "0", "important");
-          iconWrap.style.setProperty("position", "absolute", "important");
-          iconWrap.style.setProperty("inset", "0", "important");
-          iconWrap.style.setProperty("width", "100%", "important");
-          iconWrap.style.setProperty("height", "100%", "important");
-          iconWrap.style.setProperty("display", "inline-flex", "important");
-          iconWrap.style.setProperty("align-items", "center", "important");
-          iconWrap.style.setProperty("justify-content", "center", "important");
-          iconWrap.style.setProperty("text-indent", "0", "important");
-        }
-        var svgs = el.querySelectorAll(".MuiSvgIcon-root, svg");
-        for (var s = 0; s < svgs.length; s++) {
-          svgs[s].style.setProperty("color", lcarsOrangeRed(), "important");
-          svgs[s].style.setProperty("fill", lcarsOrangeRed(), "important");
-          svgs[s].style.setProperty("font-size", "1.15rem", "important");
-          svgs[s].style.setProperty("width", "1.15rem", "important");
-          svgs[s].style.setProperty("height", "1.15rem", "important");
-          svgs[s].style.setProperty("margin", "0", "important");
-        }
+        candidates[c].classList.add("jf-lcars-reset-filters");
       }
     } catch (e) {}
-  }
-
-  
-  function fixDashboardSideInset() {
-    try {
-      var under750 = window.innerWidth < 750;
-      var nodes = document.querySelectorAll(
-        ".dashboardDocument .content-primary, .dashboardDocument #pluginsPage .content-primary, .content-primary.MuiBox-root, #pluginsPage .content-primary"
-      );
-      for (var i = 0; i < nodes.length; i++) {
-        var el = nodes[i];
-        if (under750) {
-          el.style.setProperty("padding-left", "17px", "important");
-          el.style.setProperty("padding-right", "17px", "important");
-          el.style.setProperty("box-sizing", "border-box", "important");
-          el.style.setProperty("width", "100%", "important");
-          el.style.setProperty("max-width", "100%", "important");
-          el.style.setProperty("margin-left", "0", "important");
-          el.style.setProperty("margin-right", "0", "important");
-          el.style.setProperty("overflow-x", "hidden", "important");
-        } else {
-          el.style.removeProperty("padding-left");
-          el.style.removeProperty("padding-right");
-          el.style.removeProperty("box-sizing");
-          el.style.removeProperty("width");
-          el.style.removeProperty("max-width");
-          el.style.removeProperty("margin-left");
-          el.style.removeProperty("margin-right");
-          el.style.removeProperty("overflow-x");
-        }
-      }
-      if (under750) {
-        document.querySelectorAll(".dashboardDocument .content-primary .MuiGrid-container, #pluginsPage .MuiGrid-container").forEach(function (g) {
-          g.style.setProperty("width", "100%", "important");
-          g.style.setProperty("max-width", "100%", "important");
-          g.style.setProperty("margin-left", "0", "important");
-          g.style.setProperty("margin-right", "0", "important");
-        });
-      }
-    } catch (e) {
-      console.warn("[JellyfinLCARS] fixDashboardSideInset", e);
-    }
   }
 
   function alignSecondaryToolbar() {
@@ -11455,7 +11375,6 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
           if (!narrowBar) kids[k].style.setProperty("flex-shrink", "0", "important");
         }
       }
-      styleAlphaPicker();
       styleResetFiltersBtn();
     } catch (e) {}
   }
@@ -11778,8 +11697,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
         "--seg-b": p.ghostGray,
         "--seg-c": p.mediumDarkGray,
         "--seg-d": p.lightGray,
-        "--seg-accent": p.orangeRed,
-        "--lcars-dash-fill": p.primaryGray
+        "--seg-accent": p.orangeRed
       };
       for (var k in map) {
         if (map.hasOwnProperty(k)) r.style.setProperty(k, map[k]);
@@ -11788,36 +11706,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       try { localStorage.setItem("jf-lcars-theme", name); } catch (e0) {}
       
       try {
-        var fill = p.primaryGray;
-        document.documentElement.style.setProperty("--lcars-dash-fill", fill);
-        var panel = document.getElementById("jf-lcars-dash-panel");
-        if (panel) {
-          panel.style.setProperty("background", fill, "important");
-          panel.style.setProperty("background-color", fill, "important");
-        }
-        var ids = ["jf-lcars-elbow-chrome", "jf-lcars-dash-elbow", "jf-lcars-dash-bridge"];
-        for (var ii = 0; ii < ids.length; ii++) {
-          var node = document.getElementById(ids[ii]);
-          if (!node) continue;
-          var paints = node.querySelectorAll(".jf-lcars-elbow-arm, .jf-lcars-elbow-curve, .jf-lcars-seg-a");
-          for (var pi = 0; pi < paints.length; pi++) {
-            paints[pi].style.setProperty("background", fill, "important");
-            paints[pi].style.setProperty("background-color", fill, "important");
-          }
-        }
-        var segs = document.querySelectorAll("#jf-lcars-top-runner .jf-lcars-seg-a, .jf-lcars-top-runner .jf-lcars-seg-a");
-        for (var si = 0; si < segs.length; si++) {
-          segs[si].style.setProperty("background", fill, "important");
-          segs[si].style.setProperty("background-color", fill, "important");
-        }
-        
-        var sq = document.getElementById("jf-lcars-home-square");
-        if (sq) {
-          var sqFill = sq.classList.contains("jf-lcars-home-hot") ? "var(--ghost-gray)" : "var(--orange-red)";
-          sq.style.setProperty("background-color", sqFill, "important");
-        } else {
-          try { ensureHomeSquare(); } catch (eSq) {}
-        }
+        try { ensureHomeSquare(); } catch (eSq) {}
       } catch (e1) {}
     } catch (e) {
       console.warn("[JellyfinLCARS] apply theme", e);
@@ -11949,21 +11838,54 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       if (!paper || !paper.classList) return;
       var list = paper.querySelector('.MuiMenu-list, [role="menu"]');
       if (!list) return;
-      var isUser = !!(list.querySelector('a[href*="userprofile"], a[href*="mypreferences"], a[href="#/dashboard"], a[href*="quickconnect"], [data-testid="LogoutIcon"]'));
-      if (!isUser) return;
+      /* Skip filter/settings popovers that use accordion layout */
+      if (paper.querySelector(".MuiAccordion-root") || list.querySelector('[title="Reset filters"]')) return;
+
+      var isUser = !!(list.querySelector(
+        'a[href*="userprofile"], a[href*="mypreferences"], a[href="#/dashboard"], a[href*="quickconnect"], [data-testid="LogoutIcon"]'
+      ));
+      var isCast = !!(list.querySelector(
+        '[data-testid="CastIcon"], [data-testid="CastConnectedIcon"], [data-testid="CastConnectedOutlinedIcon"]'
+      ));
+      /* Any menu anchored under the header / LCARS bar (Cast, sync, etc.) */
+      var isHeaderAnchored = false;
+      try {
+        var r0 = paper.getBoundingClientRect();
+        if (r0.top >= 0 && r0.top < 120) isHeaderAnchored = true;
+        var st = paper.getAttribute("style") || "";
+        var mTop = /(?:^|;\s*)top:\s*([0-9.]+)px/i.exec(st);
+        if (mTop && parseFloat(mTop[1]) < 120) isHeaderAnchored = true;
+      } catch (eH) {}
+      if (!isUser && !isCast && !isHeaderAnchored) return;
+
       paper.classList.add("jf-lcars-user-menu");
       var apply = function () {
         try {
-          var top = lcarsUserMenuTopPx();
+          /* Clear the LCARS header + runner, then add a small gap (~8px).
+             Above 900px: raise 20px so it sits closer to the bar. */
+          var top = lcarsUserMenuTopPx() + 8;
+          try {
+            if (window.innerWidth > 900) top -= 20;
+          } catch (eW) {}
+          if (top < 48) top = 48;
           document.documentElement.style.setProperty("--lcars-user-menu-top", top + "px");
           paper.style.setProperty("top", top + "px", "important");
           paper.style.setProperty("position", "fixed", "important");
           paper.style.setProperty("max-height", "calc(100vh - " + top + "px - 12px)", "important");
           paper.style.setProperty("overflow-y", "auto", "important");
+          /* Horizontal nudge only — do not touch left/transform (MUI owns those) */
+          try {
+            if (window.innerWidth < 470) {
+              paper.style.setProperty("margin-left", "50px", "important");
+            } else if (window.innerWidth < 550) {
+              paper.style.setProperty("margin-left", "30px", "important");
+            } else {
+              paper.style.removeProperty("margin-left");
+            }
+          } catch (eShift) {}
         } catch (eA) {}
       };
       apply();
-      
       requestAnimationFrame(apply);
       setTimeout(apply, 30);
       setTimeout(apply, 100);
@@ -12105,7 +12027,6 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       ensureNumberSpinners();
       syncLibraryNav();
       alignSecondaryToolbar();
-      fixDashboardSideInset();
       
       try {
         var narrowHide = window.matchMedia && window.matchMedia("(max-width: 1099px)").matches;
@@ -12125,7 +12046,7 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
     }
   }
   window.JellyfinLCARS = {
-    version: "2.22.399-dash-fill-desktop",
+    version: "2.22.410-menu-470",
     init: function () { run(); return this; },
     refresh: run,
     destroy: function () {
@@ -12156,7 +12077,6 @@ button.MuiIconButton-root:has(svg[data-testid="MoreVertIcon"]),
       }
       syncLibraryNav();
       alignSecondaryToolbar();
-      fixDashboardSideInset();
       scheduleUserActionRail();
     }, 120);
   });
